@@ -95,7 +95,7 @@ REGISTER_ENABLED=true
 | 环境变量 | 用途 |
 |----------|------|
 | `NoldOJ_CAPTCHA_DEBUG=1` | 让验证码接口返回 `code` 供黑盒测试自动作答 |
-| `NoldOJ_INIT_ADMIN_PASSWORD` | 首次初始化时指定 admin 初始口令（默认随机、日志只显示一次），CI 用 |
+| `NoldOJ_INIT_ADMIN_PASSWORD` | 首次初始化时指定 admin 初始口令（默认随机、仅启动日志显示一次），CI 用 |
 | `ADMIN_USER` / `ADMIN_PASS` | 黑盒测试登录凭据覆盖（默认 `admin` / `admin123`） |
 | `DB_PATH` | 覆盖数据库路径（测试使用独立库） |
 

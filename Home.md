@@ -21,7 +21,7 @@ cd NoldOJ
 start.bat
 ```
 
-首次启动会在控制台打印一次随机生成的 **admin 初始密码**，登录后请立即修改。详细步骤见 **[安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation)**。
+首次启动会在**启动日志**中打印一次随机生成的 **admin 初始密码**（路径 `log/<时间戳>/server.log`，`start.bat` 启动时会显示日志目录；服务输出不显示在控制台窗口），登录后请立即修改。详细步骤见 **[安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation)**。
 
 ## 环境要求
 

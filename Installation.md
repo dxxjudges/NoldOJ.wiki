@@ -26,7 +26,7 @@
 
 **首次启动自动初始化**：
 - 创建 SQLite 库 `backend/data/NoldOJ.db` 并执行全部 schema 迁移；
-- 创建默认管理员 `admin`，**初始密码为随机口令，仅在控制台日志显示一次**——请立即登录并修改；
+- 创建默认管理员 `admin`，**初始密码为随机口令，仅在启动日志 `log/<时间戳>/server.log` 中显示一次**（`start.bat` 把服务输出全部重定向到该文件，控制台窗口只显示 bat 自身提示，启动时会打印日志目录路径）——请到该日志中取初始密码，登录后立即修改；
 - `config/jwt.txt` 缺失时自动生成强随机 JWT 密钥；
 - `sandbox/sandbox_runner.exe` 缺失时自动从 `sandbox_runner.cpp` 编译（失败则回退传统模式并在日志中 WARN）。
 
@@ -34,7 +34,7 @@
 
 | 脚本 | 作用 |
 |------|------|
-| `start.bat` | 一键启动（推荐）。含 `problems/` 目录迁移、沙箱运行器自动编译、日志输出 |
+| `start.bat` | 一键启动（推荐）。含 `problems/` 目录迁移、沙箱运行器自动编译；服务全部输出写入 `log/<时间戳>/server.log`（初始密码、报错都在这里） |
 | `stop.bat` | 停止服务：仅杀掉监听 3000 端口的 node 进程，不会误伤其他服务 |
 | `st.bat` | 启动服务 + Cloudflare Tunnel（`cloudflared.exe tunnel --config tuncfg.yml run noldoj`），按启动时间戳在 `log/` 下分别写 `tunnel.log` 与服务日志 |
 | `sp.bat` | 停止 Cloudflare Tunnel 并执行 `stop.bat` |

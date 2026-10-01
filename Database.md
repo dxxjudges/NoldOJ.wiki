@@ -27,7 +27,7 @@ backend/data/
 ## 首次初始化
 
 - 建库并建全部默认表、语言表、示例数据。
-- 创建默认管理员 `admin`：**随机初始口令**，仅启动日志显示一次；测试/CI 可用 `NoldOJ_INIT_ADMIN_PASSWORD` 指定（见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)）。
+- 创建默认管理员 `admin`：**随机初始口令**，仅启动日志 `log/<时间戳>/server.log` 显示一次；测试/CI 可用 `NoldOJ_INIT_ADMIN_PASSWORD` 指定（见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)）。
 - `config/jwt.txt` 缺失时自动生成 JWT 密钥。
 
 ## 备份与恢复
