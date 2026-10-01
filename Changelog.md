@@ -72,4 +72,4 @@
 
 ## 相关文档
 
-- [首页](Home.md) · [开发指南](Development.md) · [测试与 CI](Testing-CI.md)
+- [首页](https://github.com/dxxjudges/NoldOJ/wiki/Home) · [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)

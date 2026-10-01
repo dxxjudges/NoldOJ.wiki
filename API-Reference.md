@@ -13,7 +13,7 @@ NoldOJ 后端提供 REST API，统一前缀 **`/api/v1`**，共 **22 个路由�
 - **JWT 双令牌**：登录后获得 Access Token（`15m`）与 Refresh Token（`7d`）。
 - 请求头：`Authorization: Bearer <access_token>`。
 - 过期后调用 `POST /auth/refresh` 换新；登出、封禁、强制登出（`force_logout_at`）都会使令牌失效。
-- 登录/注册需先取图形验证码：`GET /auth/captcha` → 提交 `captcha_id` + `captcha_code`（见 [使用指南](User-Guide.md)）。
+- 登录/注册需先取图形验证码：`GET /auth/captcha` → 提交 `captcha_id` + `captcha_code`（见 [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide)）。
 
 ### 角色层级
 
@@ -33,7 +33,7 @@ NoldOJ 后端提供 REST API，统一前缀 **`/api/v1`**，共 **22 个路由�
 
 ### 安全机制
 
-helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传伪装检测、提交锁——对应黑盒测试覆盖项见 [测试与 CI](Testing-CI.md)。
+helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传伪装检测、提交锁——对应黑盒测试覆盖项见 [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)。
 
 ## 模块总览
 
@@ -75,7 +75,7 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 
 ## 自定义计分脚本
 
-语法、常量、传入/需定义变量与示例见 **[判题与沙箱](Judge-Sandbox.md#计分脚本语法)**。
+语法、常量、传入/需定义变量与示例见 **[判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox#计分脚本语法)**。
 
 ## 前端页面
 
@@ -83,4 +83,4 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 
 ## 相关文档
 
-- [判题与沙箱](Judge-Sandbox.md) · [测试与 CI](Testing-CI.md) · [开发指南](Development.md)
+- [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI) · [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development)

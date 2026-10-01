@@ -74,4 +74,4 @@ gh run view <run-id> --log-failed
 
 ## 相关文档
 
-- [配置说明](Configuration.md) · [判题与沙箱](Judge-Sandbox.md) · [开发指南](Development.md)
+- [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration) · [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) · [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development)

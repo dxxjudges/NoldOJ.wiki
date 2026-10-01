@@ -61,4 +61,4 @@ NoldOJ/
 
 ## 相关文档
 
-- [API 文档](API-Reference.md) · [测试与 CI](Testing-CI.md) · [数据库](Database.md)
+- [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI) · [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database)

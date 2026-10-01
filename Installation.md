@@ -59,8 +59,8 @@ npm install
 
 - 本项目基于 Windows 原生 Job Objects 实现沙箱隔离，**请勿以公网暴露形式运行在存有核心机密的个人主力机上**，建议部署在虚拟机或专用测试机。
 - 生产环境保持 `CORS_RESTRICTED=true`（默认），保持 `config/ai.txt` 的 `AI_ENABLED` 按需开启。
-- 数据备份：停服后整体备份 `backend/data/`（含 `NoldOJ.db` 与 `problems/` 测试数据），详见 [数据库](Database.md)。
+- 数据备份：停服后整体备份 `backend/data/`（含 `NoldOJ.db` 与 `problems/` 测试数据），详见 [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database)。
 
 ## 相关文档
 
-- [配置说明](Configuration.md) · [常见问题](FAQ.md) · [测试与 CI](Testing-CI.md)
+- [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration) · [常见问题](https://github.com/dxxjudges/NoldOJ/wiki/FAQ) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)

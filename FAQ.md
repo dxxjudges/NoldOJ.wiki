@@ -12,7 +12,7 @@ A: 沙箱模式下内存由 Job Object 测量；显示 0KB 说明 `sandbox_runne
 A: 以超级管理员登录，进入「语言」管理页面，填写编译/运行命令即可（存数据库、热生效）。
 
 **Q: 自定义计分脚本怎么写？**
-A: 使用 `@变量` 赋值、`if/fi` 条件判断（支持括号）、`min()`/`max()`/`abs()` 函数。完整语法见 [判题与沙箱](Judge-Sandbox.md#计分脚本语法)。
+A: 使用 `@变量` 赋值、`if/fi` 条件判断（支持括号）、`min()`/`max()`/`abs()` 函数。完整语法见 [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox#计分脚本语法)。
 
 **Q: 代码查重如何使用？**
 A: 以教师及以上身份在题目管理点「查重」；查重异步执行、报告页实时显示进度。≥85% 高度相似（红）、≥70% 疑似（橙），点「查看详情」并排对比、相同 token 金色高亮。比赛结束后可在比赛管理「一键查重」。
@@ -34,7 +34,7 @@ A: 题目详情页切到「讨论」Tab。登录用户可发帖、回复（楼�
 ## 账号与安全
 
 **Q: AI 安全审查如何配置？**
-A: 编辑 `config/ai.txt`：`AI_ENABLED=true` 启用，`URL` 设 AI 服务地址（默认 `http://localhost:11434/api/chat`），`MODEL` 设模型（默认 `qwen3:1.7b`），`KEY` 可选（需认证的服务）。详见 [配置说明](Configuration.md)。
+A: 编辑 `config/ai.txt`：`AI_ENABLED=true` 启用，`URL` 设 AI 服务地址（默认 `http://localhost:11434/api/chat`），`MODEL` 设模型（默认 `qwen3:1.7b`），`KEY` 可选（需认证的服务）。详见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)。
 
 **Q: 验证码是如何工作的？**
 A: 自绘 SVG 验证码：启动时用 opentype.js 把字体字形转 `<path>` 轮廓（答案不写入 DOM，免疫 DOM 读取），4 位随机字符（排除 O/0/I/1，`crypto.randomInt`），叠加干扰线与湍流扭曲防 OCR。一次性使用、5 分钟有效、点击图片刷新。开关：`config/captcha.txt` 的 `CAPTCHA_ENABLED`。
@@ -48,7 +48,7 @@ A: 超级管理员在用户管理找到目标用户点编辑，改单文件大�
 ## 数据与部署
 
 **Q: 数据库在哪里？**
-A: 默认 `backend/data/NoldOJ.db`，SQLite 格式，v1.8.0 起由 Node 内置 `node:sqlite` 驱动，重启后数据保留。备份/迁移见 [数据库](Database.md)。
+A: 默认 `backend/data/NoldOJ.db`，SQLite 格式，v1.8.0 起由 Node 内置 `node:sqlite` 驱动，重启后数据保留。备份/迁移见 [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database)。
 
 **Q: 虚拟比赛是什么？**
 A: 对已结束的比赛可「虚拟参加」获得私有实例：点击「开始」起计时、时长等于原赛、不可暂停、关闭浏览器计时不停（以服务端时间为准）、提交计入虚拟排行榜但不影响原榜、同一比赛仅一次。
@@ -58,4 +58,4 @@ A: 改 `backend/config/config.js` 的 `port`；`stop.bat` 只杀监听 3000 端�
 
 ## 相关文档
 
-- [安装部署](Installation.md) · [配置说明](Configuration.md) · [使用指南](User-Guide.md)
+- [安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation) · [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration) · [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide)

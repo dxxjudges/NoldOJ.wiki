@@ -58,8 +58,8 @@
 
 ## 验证码
 
-自绘 SVG 验证码：字体字形转 `<path>` 轮廓（答案不写入 DOM，免疫 DOM 读取）、4 位字符（排除 O/0/I/1）、`crypto.randomInt` 随机、干扰线 + 湍流扭曲防 OCR；**一次性使用**，5 分钟有效，点击图片可刷新。开关见 [配置说明](Configuration.md)。
+自绘 SVG 验证码：字体字形转 `<path>` 轮廓（答案不写入 DOM，免疫 DOM 读取）、4 位字符（排除 O/0/I/1）、`crypto.randomInt` 随机、干扰线 + 湍流扭曲防 OCR；**一次性使用**，5 分钟有效，点击图片可刷新。开关见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)。
 
 ## 相关文档
 
-- [判题与沙箱](Judge-Sandbox.md) · [API 文档](API-Reference.md) · [常见问题](FAQ.md)
+- [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) · [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference) · [常见问题](https://github.com/dxxjudges/NoldOJ/wiki/FAQ)

@@ -9,7 +9,7 @@
 
 - **评测并发**：`config/judge.txt` 缺失时按 CPU 核数自动确定 `MAX_THREADS`。
 - **崩溃恢复**：启动时 `recoverInterruptedSubmissions()` 把中断的提交置为系统错误；IDE 残留的 `pending/pending_review/compiling/running` 中间态同步收敛，避免永远显示「运行中」。
-- **限流**：提交 10 次/分钟、IDE 运行 20 次/分钟（可调，见 [配置说明](Configuration.md)）。
+- **限流**：提交 10 次/分钟、IDE 运行 20 次/分钟（可调，见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)）。
 - **提交锁**：存在未完成提交时禁止再次提交，超管及特权用户可豁免。
 
 ## 沙箱架构
@@ -93,4 +93,4 @@ fi
 
 ## 相关文档
 
-- [使用指南](User-Guide.md) · [API 文档](API-Reference.md) · [测试与 CI](Testing-CI.md)
+- [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide) · [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)

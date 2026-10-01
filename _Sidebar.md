@@ -1,23 +1,23 @@
-**[NoldOJ](Home.md)**
+**[NoldOJ](https://github.com/dxxjudges/NoldOJ/wiki/Home)**
 
 **开始**
-- [首页](Home.md)
-- [安装部署](Installation.md)
-- [配置说明](Configuration.md)
+- [首页](https://github.com/dxxjudges/NoldOJ/wiki/Home)
+- [安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation)
+- [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)
 
 **使用**
-- [使用指南](User-Guide.md)
-- [判题与沙箱](Judge-Sandbox.md)
-- [常见问题](FAQ.md)
+- [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide)
+- [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox)
+- [常见问题](https://github.com/dxxjudges/NoldOJ/wiki/FAQ)
 
 **开发**
-- [API 文档](API-Reference.md)
-- [数据库](Database.md)
-- [测试与 CI](Testing-CI.md)
-- [开发指南](Development.md)
+- [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference)
+- [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database)
+- [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)
+- [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development)
 
 **其他**
-- [更新日志](Changelog.md)
+- [更新日志](https://github.com/dxxjudges/NoldOJ/wiki/Changelog)
 
 ---
 

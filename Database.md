@@ -27,7 +27,7 @@ backend/data/
 ## 首次初始化
 
 - 建库并建全部默认表、语言表、示例数据。
-- 创建默认管理员 `admin`：**随机初始口令**，仅启动日志显示一次；测试/CI 可用 `NoldOJ_INIT_ADMIN_PASSWORD` 指定（见 [配置说明](Configuration.md)）。
+- 创建默认管理员 `admin`：**随机初始口令**，仅启动日志显示一次；测试/CI 可用 `NoldOJ_INIT_ADMIN_PASSWORD` 指定（见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)）。
 - `config/jwt.txt` 缺失时自动生成 JWT 密钥。
 
 ## 备份与恢复
@@ -62,8 +62,8 @@ sql.js 导出的文件本身就是标准 SQLite 格式，**旧数据无需转换
 ## 测试隔离
 
 - 需要数据库的测试**不读写生产库**：自动使用 `%TEMP%\NoldOJ-test\` 下的独立库，测试中断也不留脏数据。
-- 可用 `DB_PATH` 环境变量指定其他库路径（见 [测试与 CI](Testing-CI.md)）。
+- 可用 `DB_PATH` 环境变量指定其他库路径（见 [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)）。
 
 ## 相关文档
 
-- [安装部署](Installation.md) · [测试与 CI](Testing-CI.md) · [开发指南](Development.md)
+- [安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation) · [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI) · [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development)

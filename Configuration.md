@@ -99,8 +99,8 @@ REGISTER_ENABLED=true
 | `ADMIN_USER` / `ADMIN_PASS` | 黑盒测试登录凭据覆盖（默认 `admin` / `admin123`） |
 | `DB_PATH` | 覆盖数据库路径（测试使用独立库） |
 
-详见 [测试与 CI](Testing-CI.md)。
+详见 [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI)。
 
 ## 相关文档
 
-- [安装部署](Installation.md) · [判题与沙箱](Judge-Sandbox.md) · [常见问题](FAQ.md)
+- [安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation) · [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) · [常见问题](https://github.com/dxxjudges/NoldOJ/wiki/FAQ)
