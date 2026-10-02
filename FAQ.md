@@ -6,7 +6,7 @@
 A: 检查启动日志 `log/<时间戳>/server.log` 是否有报错（`start.bat` 将服务的全部输出写入该文件，控制台窗口不显示服务日志）。可能是编译器未安装或路径未配置。启动时也会自动把中断的提交收敛为系统错误，不会永远挂起。
 
 **Q: 内存显示 0KB？**
-A: 沙箱模式下内存由 Job Object 测量；显示 0KB 说明 `sandbox_runner.exe` 构建失败并回退到传统模式（不测量内存）。确保 `backend/sandbox/sandbox_runner.exe` 存在（缺失时 `start.bat` 会自动从源码构建），启动日志中也有对应 WARN。
+A: 沙箱模式下内存由 Job Object 测量；回退模式（无 `sandbox_runner.exe`）在 Windows 上每 150ms 用 `tasklist` 轮询内存、超过限额立即终止（结果标记 `MEMORY_LIMIT`），内存限制依然生效。显示 0KB 通常是非 Windows 回退或采样未取到值（如进程过早退出），不代表没有内存测量。确保 `backend/sandbox/sandbox_runner.exe` 存在——`start.bat` 只要 `sandbox_runner.cpp` 在且 g++ 可用就会重新编译，启动日志中也有对应 WARN。
 
 **Q: 如何添加新语言？**
 A: 以超级管理员登录，进入「语言」管理页面，填写编译/运行命令即可（存数据库、热生效）。
@@ -34,7 +34,7 @@ A: 题目详情页切到「讨论」Tab。登录用户可发帖、回复（楼�
 ## 账号与安全
 
 **Q: AI 安全审查如何配置？**
-A: 编辑 `config/ai.txt`：`AI_ENABLED=true` 启用，`URL` 设 AI 服务地址（默认 `http://localhost:11434/api/chat`），`MODEL` 设模型（默认 `qwen3:1.7b`），`KEY` 可选（需认证的服务）。详见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)。
+A: 编辑 `config/ai.txt`：`SECURITY_ENABLED=true` 启用安全审查，`SECURITY_URL` 设 AI 服务地址（默认 `http://localhost:11434/api/chat`），`SECURITY_MODEL` 设模型（默认 `qwen3:1.7b`），`SECURITY_KEY` 可选（需认证的服务）。AI 提示与 AI 测试数据生成是另外两组独立开关（`HINT_ENABLED`、`TESTDATA_ENABLED`，未配置的 URL/Model/Key 回退 `SECURITY_*`）。详见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)。
 
 **Q: 验证码是如何工作的？**
 A: 自绘 SVG 验证码：启动时用 opentype.js 把字体字形转 `<path>` 轮廓（答案不写入 DOM，免疫 DOM 读取），4 位随机字符（排除 O/0/I/1，`crypto.randomInt`），叠加干扰线与湍流扭曲防 OCR。一次性使用、5 分钟有效、点击图片刷新。开关：`config/captcha.txt` 的 `CAPTCHA_ENABLED`。
@@ -54,7 +54,7 @@ A: 默认 `backend/data/NoldOJ.db`，SQLite 格式，v1.8.0 起由 Node 内置 `
 A: 对已结束的比赛可「虚拟参加」获得私有实例：点击「开始」起计时、时长等于原赛、不可暂停、关闭浏览器计时不停（以服务端时间为准）、提交计入虚拟排行榜但不影响原榜、同一比赛仅一次。
 
 **Q: 端口 3000 被占用/改端口？**
-A: 改 `backend/config/config.js` 的 `port`；`stop.bat` 只杀监听 3000 端口的 node 进程。
+A: 设环境变量 `PORT`（优先）或改 `backend/config/config.js` 的 `port`；`stop.bat` 只杀监听 3000 端口的 node 进程（改过端口后需手动结束）。
 
 ## 相关文档
 

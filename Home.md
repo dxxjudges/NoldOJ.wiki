@@ -21,7 +21,7 @@ cd NoldOJ
 start.bat
 ```
 
-首次启动会在**启动日志**中打印一次随机生成的 **admin 初始密码**（路径 `log/<时间戳>/server.log`，`start.bat` 启动时会显示日志目录；服务输出不显示在控制台窗口），登录后请立即修改。详细步骤见 **[安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation)**。
+首次启动会在**启动日志**中打印一次随机生成的 **admin 初始密码**（路径 `log/<时间戳>/server.log`，`start.bat` 启动时会显示日志目录；服务输出不显示在控制台窗口），登录后请立即修改。`start.bat` 每次启动还会自动 `git pull --ff-only` 拉取更新、依赖缺失时自动 `npm install`、重新编译沙箱运行器。详细步骤见 **[安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation)**。
 
 ## 环境要求
 

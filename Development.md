@@ -19,16 +19,16 @@ NoldOJ/
 ├── docs/                    # GitHub Pages：index.html、support.html、api/
 ├── frontend/
 │   ├── css/  js/            # 全局样式与公共 JS（API 封装、Markdown 渲染、导航栏）
-│   └── pages/               # 41 个 HTML 页面（全中文）
+│   └── pages/               # 42 个 HTML 页面（全中文）
 ├── backend/
 │   ├── config/config.js     # 核心配置（端口/JWT/沙箱/限流）
 │   ├── database/            # schema、initDB() 自动迁移
-│   ├── data/                # 运行时数据：SQLite 库 + 测试数据 + 上传文件
-│   ├── middleware/          # 认证、限流、在线用户追踪
-│   ├── routes/              # API 路由（22 文件 / 162 端点）
+│   ├── data/                # 运行时数据：SQLite 库 + 题目测试数据 problems/（上传文件在仓库根 data/uploads/）
+│   ├── middleware/          # 认证、限流、管理员操作日志（adminLogger）
+│   ├── routes/              # API 路由（22 文件 / 163 端点）
 │   ├── services/            # 评测引擎、IDE 评测、AI 审查、验证码、查重
-│   ├── sandbox/             # 沙箱执行器 executor.js + scorer.js 计分脚本解释器
-│   ├── test/                # 11 个测试文件 / 105 个用例
+│   ├── sandbox/             # 执行器 executor.js、计分脚本 scorer.js、C++ 运行器 sandbox_runner.cpp、build.bat
+│   ├── test/                # 13 个测试文件（npm test 单测 104 项 + 黑盒 test:server 24 项）
 │   └── src/server.js        # 服务器入口
 └── scripts/                 # 工具脚本（migrate-sqlite.js、seed-test.js 等）
 ```
@@ -37,7 +37,7 @@ NoldOJ/
 
 1. **改代码**：编辑前先读周边代码与既有约定（路由文件拆分方式、`services/` 放业务、`sandbox/` 放执行与评分）。
 2. **静态检查**：`cd backend && npm run lint`（必须零错误）。
-3. **测试**：`npm test`（81 项必须全绿）；涉及服务层的改动再起服务跑 `npm run test:server`（24 项）。
+3. **测试**：`npm test`（104 项必须全绿）；涉及服务层的改动再起服务跑 `npm run test:server`（黑盒 24 项）。
 4. **文档同步**：改了 API 需同步 `docs/api/APIuse.md` 与 `openapi.yaml`；改了配置/用法需同步 README 与 `docs/support.html`。
 5. **提交**：中文提交信息、单行摘要；只提交相关文件（`config/`、`log/`、`data/` 已被忽略）。
 

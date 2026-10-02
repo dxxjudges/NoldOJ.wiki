@@ -7,7 +7,7 @@
                 ↘ WebSocket 实时推送状态（pending → compiling → running → 结果）
 ```
 
-- **评测并发**：`config/judge.txt` 缺失时按 CPU 核数自动确定 `MAX_THREADS`。
+- **评测并发**：`config/judge.txt` 缺失时 `MAX_THREADS` 默认 `(CPU 核数 + 1) / 2`（最小 1），可由 `config/judge.txt` 的 `MAX_THREADS=` 或环境变量 `NoldOJ_JUDGE_THREADS` 覆盖。
 - **崩溃恢复**：启动时 `recoverInterruptedSubmissions()` 把中断的提交置为系统错误；IDE 残留的 `pending/pending_review/compiling/running` 中间态同步收敛，避免永远显示「运行中」。
 - **限流**：提交 10 次/分钟、IDE 运行 20 次/分钟（可调，见 [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration)）。
 - **提交锁**：存在未完成提交时禁止再次提交，超管及特权用户可豁免。
@@ -19,26 +19,29 @@
 | 模式 | 条件 | 隔离手段 |
 |------|------|---------|
 | **安全沙箱模式**（推荐） | `sandbox/sandbox_runner.exe` 存在 | Job Object（内存/CPU/进程树限制）+ 受限令牌 + 低完整性级别（Low IL），文件 IO 题目模式降权写入 |
-| **传统回退模式** | 运行器缺失或非 Windows | 直接 spawn 编译产物，仅靠超时 kill 与输出限制兜底 |
+| **传统回退模式** | 运行器缺失或非 Windows | 直接 spawn 编译产物；Windows 每 150ms 用 `tasklist` 轮询内存、超限即杀，另有超时 kill 与 64KB 输出限制兜底；非 Windows 仅超时与输出限制 |
 
-- `start.bat` 检测到 `sandbox_runner.exe` 缺失时会自动从 `sandbox/sandbox_runner.cpp` 编译；**回退发生时启动日志会明确 WARN**。
-- 沙箱模式下内存峰值由 Job Object 测量；回退模式不测量内存（显示 0KB 即说明发生了回退）。
+- `start.bat` **每次启动**都会从 `sandbox/sandbox_runner.cpp` 重新编译 `sandbox_runner.exe`（需要 g++；编译不可用时沿用已有 exe 或回退）；**回退发生时启动日志会明确 WARN**。
+- 沙箱模式下内存峰值由 Job Object 测量；回退模式在 Windows 上由 `tasklist` 轮询测量内存（峰值超限即终止，结果标记 `MEMORY_LIMIT`）。**显示 0KB 仅出现在非 Windows 回退或 `tasklist` 无采样（如进程过早退出）时**，不代表回退模式不测内存。
+- 缺 `sandbox_runner.exe` 时默认回退传统模式；设 `NoldOJ_REQUIRE_RUNNER=1` 则 **fail-closed 拒绝判题**。其余诊断开关（`NoldOJ_NO_APPCONTAINER`、`NoldOJ_FORCE_CONTAINER`、`NoldOJ_EXEC_MODE`、`NoldOJ_NO_LOWIL`、`NoldOJ_NO_RELABEL`、`NoldOJ_ROOT`、`NoldOJ_SANDBOX_VERBOSE`）见 `docs/support.html` 的「沙箱环境变量」表。
 - Linux（如 CI）总是走传统回退模式；运行命令由语言配置的 `runUnix` 决定。
 - Windows 下超时通过 `taskkill /F /T` 异步杀进程树，其他平台用 `SIGKILL`。
 - 单次运行最大输出 `64KB`（`sandbox.maxOutputSize`），工作目录为系统临时目录，判题后自动清理。
 
 ## 安全基线
 
-- **AI 代码安全审查**（可选）：提交/IDE 运行前经 LLM 审查，含 15 种提示词注入模式检测，异步执行不阻塞响应；恶意代码可自动封禁。
+- **AI 代码安全审查**（可选）：提交/IDE 运行前经 LLM 审查，含 14 种提示词注入模式检测，异步执行不阻塞响应；恶意代码可自动封禁。
 - **代码长度限制**：128KB（`CODE_LENGTH_LIMIT`）。
 - **封禁链路**：封禁后 Access Token 与 Refresh Token 全拦截，并支持强制登出时间戳。
 - **注册限流**：单 IP 每小时 1 次注册。
-- 编译/运行命令与参数经模板替换后**不经 shell** 拆词执行，杜绝参数注入；多文件 C++ 编译走参数数组直传。
+- 编译/运行命令与参数经模板替换后**不经 shell** 拆词执行，杜绝参数注入；多文件 C++ 编译走参数数组直传；单次提交文件数上限 64（`executor.js` 的 `MAX_FILES`）。
 
 ## 测试点、子任务与计分
 
-- **测试点**：`.in`/`.out` 成对上传（手传、ZIP、批量接口均可），SPJ 特殊测试脚本在沙箱内执行。
-- **子任务（Subtask）**：测试点分组，组间可配置依赖与聚合策略（求和/取最小/取最大）。
+- **测试点**：`.in`/`.out` 成对上传（手传、ZIP、批量接口均可）。SPJ 特殊测试脚本由**独立 node 子进程在 `vm` 沙箱中执行**（1 秒超时、阻断 `require`/`process`），不经过 `sandbox_runner.exe`。
+- **`submit_answer` 题型**：考生提交纯答案（`answer_data`），判题时直接与预期输出比对，**无需编译运行**。
+- **输出比较模式**：测试点 `compare_mode` 支持 `text_strict` / `text_relaxed` / `real_number`（配 `real_number_tolerance` 容差）与 `spj`（特殊评测）。
+- **子任务（Subtask）**：测试点分组，组间可配置依赖与聚合策略（`sum` 求和 / `min` 取最小 / `max` 取最大 / `min_score` 最低分 / `max_time` 最短时间 / `custom` 自定义）。
 - **题目级/组级计分脚本**：自定义评分逻辑。
 
 ### 计分脚本语法
