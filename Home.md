@@ -6,7 +6,7 @@
 
 ## 亮点
 
-- **原生三层安全沙箱**：不依赖 Sandboxie，编译/运行通过 `sandbox_runner.exe`（Job Object 内存/CPU 限制 + 受限令牌 + Low IL）隔离；沙箱不可用时自动回退传统模式
+- **原生三层安全沙箱**：不依赖 Sandboxie，编译/运行通过 `sandbox_runner.exe`（Job Object 内存/CPU 限制 + 受限令牌 + Low IL）隔离；Windows 缺沙箱时默认 fail-closed 拒绝判题（显式 `NoldOJ_ALLOW_NO_SANDBOX=1` 才回退传统模式，不安全）
 - **完整判题体系**：子任务分组、自定义计分脚本、特殊测试（SPJ）、重测、多文件提交、WebSocket 实时评测推送
 - **比赛系统**：邀请制、排行榜封榜/解冻、虚拟参赛、比赛一键查重
 - **教学工具**：题目/测试点管理、AI 测试数据生成、题单训练计划、试卷系统（选择/判断/填空/大题，支持 AI 评分与 Excel 导入）、代码查重、文章与公告

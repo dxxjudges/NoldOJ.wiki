@@ -6,7 +6,7 @@
 A: 检查启动日志 `log/<时间戳>/server.log` 是否有报错（`start.bat` 将服务的全部输出写入该文件，控制台窗口不显示服务日志）。可能是编译器未安装或路径未配置。启动时也会自动把中断的提交收敛为系统错误，不会永远挂起。
 
 **Q: 内存显示 0KB？**
-A: 沙箱模式下内存由 Job Object 测量；回退模式（无 `sandbox_runner.exe`）在 Windows 上每 150ms 用 `tasklist` 轮询内存、超过限额立即终止（结果标记 `MEMORY_LIMIT`），内存限制依然生效。显示 0KB 通常是非 Windows 回退或采样未取到值（如进程过早退出），不代表没有内存测量。确保 `backend/sandbox/sandbox_runner.exe` 存在——`start.bat` 只要 `sandbox_runner.cpp` 在且 g++ 可用就会重新编译，启动日志中也有对应 WARN。
+A: 沙箱模式下内存由 Job Object 测量；回退模式（非 Windows 平台，或显式 `NoldOJ_ALLOW_NO_SANDBOX=1` 且无 `sandbox_runner.exe`）在 Windows 上每 150ms 用 `tasklist` 轮询内存、超过限额立即终止（结果标记 `MEMORY_LIMIT`），内存限制依然生效。显示 0KB 通常是非 Windows 回退或采样未取到值（如进程过早退出），不代表没有内存测量。确保 `backend/sandbox/sandbox_runner.exe` 存在——`start.bat` 只要 `sandbox_runner.cpp` 在且 g++ 可用就会重新编译，启动日志中也有对应 WARN（Windows 缺 exe 且未显式回退时判题会 fail-closed 拒绝执行）。
 
 **Q: 如何添加新语言？**
 A: 以超级管理员登录，进入「语言」管理页面，填写编译/运行命令即可（存数据库、热生效）。

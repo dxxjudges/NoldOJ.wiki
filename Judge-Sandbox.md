@@ -19,11 +19,11 @@
 | 模式 | 条件 | 隔离手段 |
 |------|------|---------|
 | **安全沙箱模式**（推荐） | `sandbox/sandbox_runner.exe` 存在 | Job Object（内存/CPU/进程树限制）+ 受限令牌 + 低完整性级别（Low IL），文件 IO 题目模式降权写入 |
-| **传统回退模式** | 运行器缺失或非 Windows | 直接 spawn 编译产物；Windows 每 150ms 用 `tasklist` 轮询内存、超限即杀，另有超时 kill 与 64KB 输出限制兜底；非 Windows 仅超时与输出限制 |
+| **传统回退模式** | 非 Windows 平台；或显式 `NoldOJ_ALLOW_NO_SANDBOX=1` 且运行器缺失（Windows 默认 fail-closed 拒绝判题） | 直接 spawn 编译产物；Windows 每 150ms 用 `tasklist` 轮询内存、超限即杀，另有超时 kill 与 64KB 输出限制兜底；非 Windows 仅超时与输出限制 |
 
-- `start.bat` **每次启动**都会从 `sandbox/sandbox_runner.cpp` 重新编译 `sandbox_runner.exe`（需要 g++；编译不可用时沿用已有 exe 或回退）；**回退发生时启动日志会明确 WARN**。
+- `start.bat` **每次启动**都会从 `sandbox/sandbox_runner.cpp` 重新编译 `sandbox_runner.exe`（需要 g++；编译不可用时沿用已有 exe，仍无 exe 则判题 fail-closed）；**异常发生时启动日志会明确 WARN**。
 - 沙箱模式下内存峰值由 Job Object 测量；回退模式在 Windows 上由 `tasklist` 轮询测量内存（峰值超限即终止，结果标记 `MEMORY_LIMIT`）。**显示 0KB 仅出现在非 Windows 回退或 `tasklist` 无采样（如进程过早退出）时**，不代表回退模式不测内存。
-- 缺 `sandbox_runner.exe` 时默认回退传统模式；设 `NoldOJ_REQUIRE_RUNNER=1` 则 **fail-closed 拒绝判题**。其余诊断开关（`NoldOJ_NO_APPCONTAINER`、`NoldOJ_FORCE_CONTAINER`、`NoldOJ_EXEC_MODE`、`NoldOJ_NO_LOWIL`、`NoldOJ_NO_RELABEL`、`NoldOJ_ROOT`、`NoldOJ_SANDBOX_VERBOSE`）见 `docs/support.html` 的「沙箱环境变量」表。
+- Windows 缺 `sandbox_runner.exe` 时**默认 fail-closed 拒绝判题**；仅显式设 `NoldOJ_ALLOW_NO_SANDBOX=1`（不安全，仅限本地开发）才回退传统模式（旧开关 `NoldOJ_REQUIRE_RUNNER=1` 行为与默认一致，可不再设置）。其余诊断开关（`NoldOJ_NO_APPCONTAINER`、`NoldOJ_FORCE_CONTAINER`、`NoldOJ_EXEC_MODE`、`NoldOJ_NO_LOWIL`、`NoldOJ_NO_RELABEL`、`NoldOJ_ROOT`、`NoldOJ_SANDBOX_VERBOSE`）见 `docs/support.html` 的「沙箱环境变量」表。
 - Linux（如 CI）总是走传统回退模式；运行命令由语言配置的 `runUnix` 决定。
 - Windows 下超时通过 `taskkill /F /T` 异步杀进程树，其他平台用 `SIGKILL`。
 - 单次运行最大输出 `64KB`（`sandbox.maxOutputSize`），工作目录为系统临时目录，判题后自动清理。

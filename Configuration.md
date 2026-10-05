@@ -119,7 +119,7 @@ REGISTER_ENABLED=true
 | `NoldOJ_JUDGE_THREADS` | 判题并发数（覆盖 `judge.txt` 与默认值） |
 | `TRUST_PROXY=1` | 位于反向代理后时信任 `X-Forwarded-For`（默认不信任，防伪造） |
 | `OJ_LOG_DIR` | 日志根目录（`start.bat`/`st.bat` 据此定位时间戳日志目录；管理员操作日志写入 `admin.log`） |
-| `NoldOJ_REQUIRE_RUNNER=1` | 缺 `sandbox_runner.exe` 时 fail-closed 拒绝判题（默认回退传统模式） |
+| `NoldOJ_ALLOW_NO_SANDBOX=1` | Windows 缺 `sandbox_runner.exe` 时允许回退传统裸跑（**不安全，仅限本地开发**；默认 fail-closed 拒绝判题） |
 | `NoldOJ_ROOT` / `NoldOJ_EXEC_MODE` / `NoldOJ_NO_APPCONTAINER` 等 | 沙箱诊断/行为开关，详见 [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) 与 `docs/support.html` |
 
 **仅测试/CI 使用**（生产严禁设置）：

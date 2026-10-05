@@ -28,7 +28,7 @@
 - 创建 SQLite 库 `backend/data/NoldOJ.db` 并执行全部 schema 迁移；
 - 创建默认管理员 `admin`，**初始密码为随机口令，仅在启动日志 `log/<时间戳>/server.log` 中显示一次**（`start.bat` 把服务输出全部重定向到该文件，控制台窗口只显示 bat 自身提示，启动时会打印日志目录路径）——请到该日志中取初始密码，登录后立即修改；
 - `config/jwt.txt` 缺失时自动生成强随机 JWT 密钥；
-- `sandbox_runner.exe` **每次启动都会从 `sandbox_runner.cpp` 重新编译**（需要 g++；g++ 不可用时沿用已有 exe，既无 g++ 又无 exe 才回退传统模式并在日志中 WARN）。
+- `sandbox_runner.exe` **每次启动都会从 `sandbox_runner.cpp` 重新编译**（需要 g++；g++ 不可用时沿用已有 exe，既无 g++ 又无 exe 时 Windows 判题会 fail-closed 拒绝执行并在日志中 WARN，显式 `NoldOJ_ALLOW_NO_SANDBOX=1` 才回退传统模式）。
 
 ## 启动与停止脚本
 
