@@ -39,10 +39,10 @@ start.bat
 |------|------|
 | [安装部署](https://github.com/dxxjudges/NoldOJ/wiki/Installation) | 环境要求、安装/更新/卸载、启动脚本 |
 | [配置说明](https://github.com/dxxjudges/NoldOJ/wiki/Configuration) | `config/` 外部配置与核心配置项 |
-| [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide) | 四级角色权限、各角色功能、Markdown 增强语法 |
+| [使用指南](https://github.com/dxxjudges/NoldOJ/wiki/User-Guide) | 四级角色权限、各角色功能、**用户组与可见性**、Markdown 增强语法 |
 | [判题与沙箱](https://github.com/dxxjudges/NoldOJ/wiki/Judge-Sandbox) | 判题流程、沙箱架构、子任务与计分脚本 |
-| [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference) | `/api/v1` 模块总览、认证与错误格式 |
-| [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database) | SQLite 位置、自动迁移、备份与 sql.js 迁移 |
+| [API 文档](https://github.com/dxxjudges/NoldOJ/wiki/API-Reference) | `/api/v1` 模块总览、认证与错误格式、**用户组与实体可见性端点** |
+| [数据库](https://github.com/dxxjudges/NoldOJ/wiki/Database) | SQLite 位置、自动迁移、**组与可见性表结构与触发器**、备份与 sql.js 迁移 |
 | [测试与 CI](https://github.com/dxxjudges/NoldOJ/wiki/Testing-CI) | `npm test` / `test:server` / GitHub Actions |
 | [开发指南](https://github.com/dxxjudges/NoldOJ/wiki/Development) | 项目结构、代码规范、贡献流程 |
 | [常见问题](https://github.com/dxxjudges/NoldOJ/wiki/FAQ) | 安装、判题、AI、Markdown 等 FAQ |

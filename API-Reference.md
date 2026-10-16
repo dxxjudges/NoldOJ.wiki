@@ -1,6 +1,6 @@
 # API 文档
 
-NoldOJ 后端提供 REST API，统一前缀 **`/api/v1`**，共 **22 个路由文件、21 组、163 个端点**。
+NoldOJ 后端提供 REST API，统一前缀 **`/api/v1`**，共 **36 个路由文件、23 个挂载前缀、179 个端点**。
 
 > **完整接口文档**（含每个端点的请求/响应示例与错误码）：
 > - [`docs/api/APIuse.md`](https://github.com/dxxjudges/NoldOJ/blob/main/docs/api/APIuse.md)
@@ -45,6 +45,7 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 | 提交 | `/submissions` | 列表、详情、提交代码、detail（含每点时间/内存/分组）、diff、rejudge、删除 |
 | 在线编程 | `/ide` | languages、run（队列）、run 状态、review（AI 审查） |
 | 用户 | `/users` | 资料、列表、角色、封禁/解封、强制登出、重置密码、Rating、图床限额、sudo-login、创建/删除、注册开关 |
+| 用户组 | `/groups` | 组列表/创建、改名/删组（`?force=1`）、成员增删、我的组；另见「实体可见性 API」 |
 | 语言 | `/languages` | 语言 CRUD（仅超管） |
 | 比赛 | `/contests` | CRUD、题目、邀请/加入、参赛者、排行榜、解封榜、公告、虚拟参赛、一键查重、讨论 |
 | 试卷 | `/exams` | 列表/详情/创建/编辑/删除、交卷、考生答卷、提交列表、手动批改、AI 批改、**排行榜**（时间窗/封榜） |
@@ -79,6 +80,58 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 | `GET /exams/:id/leaderboard` | 排行榜（完成门槛、封榜快照、`?limit` 默认 100 上限 200、返回 `my` 名次） |
 
 另有 `GET /system/status`（`/system`，admin+ 系统状态仪表盘）。完整字段见 `docs/api/APIuse.md` 11.5/11.6 节。
+
+## 用户组 API（`/groups`）
+
+组的管理操作（建组、改名/描述、删除、增减成员）**仅 admin/su** 可用；任何登录用户都可读 `GET /groups/mine`。注册时系统自动为每个账号建「个人」组（`kind=personal`，显示名=用户名）并加入全局唯一的「所有用户」组（`kind=all_users`），这两个系统组**不可改名/删除、成员不可自助变更**（403 `ERR_FORBIDDEN`）。
+
+| 方法与路径 | 说明 |
+|-----------|------|
+| `GET /groups` | 用户组列表（含系统组、成员数与已绑定实体数；仅 admin/su） |
+| `POST /groups` | 创建自定义组（仅 admin/su；`name` 必填，`kind` 固定 `custom`，`owner_id` 取当前管理员） |
+| `GET /groups/mine` | 我加入的组（任意登录用户；含两个系统组，只含最小字段，不含他人组信息） |
+| `PUT /groups/:id` | 改名 / 改描述（仅 admin/su；`name` 与 `description` 至少传一个，系统组 403） |
+| `DELETE /groups/:id` | 删除组（仅 admin/su；`?force=1` 先把受影响实体回退为 `public` 再删，系统组 403） |
+| `GET /groups/:id/members` | 组成员分页（仅 admin/su；`page`/`limit` 须为正整数，`limit` 默认 20、上限 100） |
+| `POST /groups/:id/members` | 添加成员（仅 admin/su；`user_id` 必填，全体组成员不可手工变更 → 403） |
+| `DELETE /groups/:id/members/:userId` | 移出成员（仅 admin/su；系统组成员一律 403） |
+
+删组时若该组仍绑定实体且未带 `force`，返回 **409** `{ code: 2, reason: "ERR_INVALID_STATE" }`，message 列出受影响的实体类型与数量；带 `?force=1` 时先解绑，并把「因本组消失而再无任何可见组」的实体回退为 `public`，避免实体停留在 `groups` 状态却谁都看不到。
+
+## 实体可见性 API（`/:id/visibility`）
+
+题目 / 比赛 / 试卷 / 题单四类实体共用一套可见性语义：`visibility` 取 `public`（默认，所有人可见，匿名访客也算）或 `groups`（仅绑定组成员 + teacher/admin/su 可见）。
+
+| 方法与路径 | 说明 |
+|-----------|------|
+| `GET /problems/:id/visibility` | 读题目可见性（任意登录用户） |
+| `PUT /problems/:id/visibility` | 写题目可见性（**仅 admin/su**） |
+| `GET /contests/:id/visibility` | 读比赛可见性（任意登录用户） |
+| `PUT /contests/:id/visibility` | 写比赛可见性（**仅 admin/su**） |
+| `GET /exams/:id/visibility` | 读试卷可见性（任意登录用户） |
+| `PUT /exams/:id/visibility` | 写试卷可见性（**仅 admin/su**） |
+| `GET /problem-sets/:id/visibility` | 读题单可见性（任意登录用户） |
+| `PUT /problem-sets/:id/visibility` | 写题单可见性（**仅 admin/su**） |
+
+写入体（`VisibilityPayload`）：
+
+```json
+{
+  "visibility": "groups",
+  "group_ids": [3, 5]
+}
+```
+
+`visibility=groups` 时 `group_ids` 必填且至少一个（组不存在返回 400 `ERR_INVALID_ARGUMENT`，不静默丢弃）；`visibility=public` 时可省略 `group_ids`（传入则清空绑定）。读取与写入均返回 `VisibilityInfo`：
+
+```json
+{
+  "visibility": "groups",
+  "groups": [{ "id": 3, "name": "集训队", "kind": "custom" }]
+}
+```
+
+可见性判定对**列表与详情同时生效**：列表静默过滤不可见实体（不报错、不暴露存在性），详情与直连 URL 一律返回 **403** `{ code: 6, reason: "ERR_FORBIDDEN" }`，message 形如 `You do not have permission to view this problem.`；提交、题解、讨论、AI 提示、收藏、词云、榜单等旁路同步生效。teacher 及以下调用写接口同样返回 403。
 
 ## 高频接口速查
 
