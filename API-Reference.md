@@ -45,7 +45,7 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 | 提交 | `/submissions` | 列表、详情、提交代码、detail（含每点时间/内存/分组）、diff、rejudge、删除 |
 | 在线编程 | `/ide` | languages、run（队列）、run 状态、review（AI 审查） |
 | 用户 | `/users` | 资料、列表、角色、封禁/解封、强制登出、重置密码、Rating、图床限额、sudo-login、创建/删除、注册开关 |
-| 用户组 | `/groups` | 组列表/创建、改名/删组（`?force=1`）、成员增删、我的组；另见「实体可见性 API」 |
+| 用户组 | `/groups` | 组列表/创建、改名/删组（`?force=1`）、成员增删、我的组、**Excel 批量导入成员**（`POST /:id/import`，仅 su）；另见「实体可见性 API」 |
 | 语言 | `/languages` | 语言 CRUD（仅超管） |
 | 比赛 | `/contests` | CRUD、题目、邀请/加入、参赛者、排行榜、解封榜、公告、虚拟参赛、一键查重、讨论 |
 | 试卷 | `/exams` | 列表/详情/创建/编辑/删除、交卷、考生答卷、提交列表、手动批改、AI 批改、**排行榜**（时间窗/封榜） |
@@ -95,8 +95,50 @@ helmet（CSP 等安全响应头）、CORS 白名单、IP+账号限流、上传�
 | `GET /groups/:id/members` | 组成员分页（仅 admin/su；`page`/`limit` 须为正整数，`limit` 默认 20、上限 100） |
 | `POST /groups/:id/members` | 添加成员（仅 admin/su；`user_id` 必填，全体组成员不可手工变更 → 403） |
 | `DELETE /groups/:id/members/:userId` | 移出成员（仅 admin/su；系统组成员一律 403） |
+| `POST /groups/:id/import` | **Excel 批量导入成员（仅 su）**；请求体 `users` 数组 + `default_password`，单次上限 500 行 |
 
 删组时若该组仍绑定实体且未带 `force`，返回 **409** `{ code: 2, reason: "ERR_INVALID_STATE" }`，message 列出受影响的实体类型与数量；带 `?force=1` 时先解绑，并把「因本组消失而再无任何可见组」的实体回退为 `public`，避免实体停留在 `groups` 状态却谁都看不到。
+
+### `POST /groups/:id/import` — Excel 批量导入成员
+
+前端解析 xlsx/xls 的**第一个 sheet** 后提交：列 `用户名`（必填）与 `昵称`（选填），支持 `username`/`账号`、`nickname`/`姓名` 别名，其余列忽略；首行未被识别为表头时按固定列序「用户名|昵称」读取；文件内重复用户名已去重。站内示例文件见 `/group-sample.xlsx`。
+
+请求体（`ImportUsersPayload`）：
+
+```json
+{
+  "users": [
+    { "username": "student01", "nickname": "张三" },
+    { "username": "student02" }
+  ],
+  "default_password": "Noldoj@2026"
+}
+```
+
+- `users` 最多 **500** 条（去重后），`username` 必填，`nickname` 可省略。
+- `default_password` 字段选填，**但只要 `users` 里含有尚未注册的账号就必填**，缺失即整单 **400**。该密码是**本批次全部新注册账号**的初始口令（不回显、不落盘），要求 **≥8 位且含字母与数字或符号**（与管理员建号强度一致），不合规则整单 400。
+
+响应（`ImportResult`）：
+
+```json
+{
+  "total": 42,
+  "added": 38,
+  "registered": 12,
+  "skipped": 4,
+  "failed": [{ "username": "student_09", "reason": "原因说明（服务端返回的可读文案）" }]
+}
+```
+
+界面按「共 42 行：新增成员 38 人（其中自动注册 12 人），已在组内 4 人」展示，`failed` 逐条列成「用户名: 原因」。
+
+导入的三条硬约束：
+
+- **仅超级管理员（su）**：比其它用户组接口更严，admin 及以下调用一律 403（`ERR_FORBIDDEN`）；管理面板里按钮同步禁用并提示「含未注册用户自动注册，需超级管理员」。
+- **仅自定义组可导入**：个人组（`kind=personal`）与「所有用户」系统组（`kind=all_users`）一律 403。
+- **自动注册固定为普通用户**：不解析文件里的角色，**无法通过 Excel 提权**，新注册账号一律 `role=user`。
+
+失败分两级：**整单级错误**（行数超限、存在未注册账号但缺 `default_password`、默认密码不合规）整个请求被拒 400 且不写入任何数据；**行级失败**只影响该行，其它行照常成功，失败明细在 `failed` 中返回。
 
 ## 实体可见性 API（`/:id/visibility`）
 
